@@ -8,7 +8,9 @@ import {
   APP_PROVIDER_STATE_KEY,
   getTextFieldAttrs,
   getTextFieldContentAttrs,
+  getTextFieldControlAttrs,
   getTextFieldInputAttrs,
+  getTextFieldPlaceholderAttrs,
   type AppProviderState,
   type TextFieldEvent,
   type TextFieldProps,
@@ -26,6 +28,7 @@ const appState = inject<ProviderStateRefs<AppProviderState>>(APP_PROVIDER_STATE_
 // Reactive state
 // ----------------------------------------------------------------------------
 const isFocus = ref(false);
+const isComposing = ref(false);
 const content = ref("");
 
 // Computed properties
@@ -63,18 +66,24 @@ const rawContent = computed(() => {
 });
 
 const textFieldContentAttrs = computed(() => getTextFieldContentAttrs());
+const textFieldControlAttrs = computed(() => getTextFieldControlAttrs());
+const textFieldPlaceholderAttrs = computed(() => getTextFieldPlaceholderAttrs());
+
+const showPlaceholder = computed(
+  () => !!props.placeholder && content.value === "" && !isComposing.value
+);
 
 const textFieldInputAttrs = computed(() => ({
   ...getTextFieldInputAttrs(),
   name: props.name,
   id: props.id,
-  placeholder: props.placeholder,
   autocomplete: props.autocomplete,
   type: props.type,
   readonly: props.readonly,
   disabled: props.disabled,
   maxlength: props.maxLength,
   tabindex: props.tabindex,
+  "aria-placeholder": props.placeholder || undefined,
 }));
 
 // Methods
@@ -92,7 +101,18 @@ const onBlur = (ev: FocusEvent) => {
 };
 
 const onInput = (ev: Event) => {
+  if ((ev as InputEvent).isComposing) isComposing.value = true;
   emit("input", ev);
+};
+
+const onCompositionStart = () => {
+  isComposing.value = true;
+};
+
+const onCompositionEnd = (ev: CompositionEvent) => {
+  const value = (ev.target as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+  if (value) content.value = value;
+  isComposing.value = false;
 };
 
 const onBeforeinput = (ev: Event) => {

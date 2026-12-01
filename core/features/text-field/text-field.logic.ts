@@ -23,4 +23,6 @@ export const getTextFieldAttrs = (options: TextFieldAttrOptions) => ({
 });
 
 export const getTextFieldContentAttrs = () => ({ class: [cssPrefix("text-field-content")] });
+export const getTextFieldControlAttrs = () => ({ class: [cssPrefix("text-field-control")] });
 export const getTextFieldInputAttrs = () => ({ class: [cssPrefix("text-field-input")] });
+export const getTextFieldPlaceholderAttrs = () => ({ class: [cssPrefix("text-field-placeholder")] });

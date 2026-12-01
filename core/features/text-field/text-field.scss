@@ -3,7 +3,9 @@
 // Class name
 $text-field: sass.fn-naming-prefix("text-field");
 $text-field-content: sass.fn-naming-prefix("text-field-content");
+$text-field-control: sass.fn-naming-prefix("text-field-control");
 $text-field-input: sass.fn-naming-prefix("text-field-input");
+$text-field-placeholder: sass.fn-naming-prefix("text-field-placeholder");
 
 // Property name - layer: text-field
 $border-color: sass.fn-naming-var("border-color");
@@ -70,9 +72,51 @@ $direction-text-align: sass.fn-naming-var("text-align");
     align-items: center;
   }
 
+  .#{$text-field-control} {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    display: flex;
+  }
+
+  .#{$text-field-placeholder} {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    color: rgba(#{$placeholder-color});
+    text-align: #{$direction-text-align};
+    padding: 0 calc(#{$spacing-x} * #{$size-coefficient-x});
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: #{$size-font-size};
+    line-height: #{$size-line-height};
+  }
+
+  &.paragraph {
+    .#{$text-field-placeholder} {
+      align-items: start;
+      white-space: pre-wrap;
+      padding: calc(#{$spacing-y} * #{$size-coefficient-y})
+        calc(#{$spacing-x} * #{$size-coefficient-x});
+    }
+  }
+
   // Native password <input> (single node, not wrapped).
   .#{$text-field-input} {
     text-align: #{$direction-text-align};
+    font-family: inherit;
     padding: calc(#{$spacing-y} * #{$size-coefficient-y})
       calc(#{$spacing-x} * #{$size-coefficient-x});
     position: relative;
@@ -116,10 +160,6 @@ $direction-text-align: sass.fn-naming-var("text-align");
     &:hover {
       outline: none;
       border: none;
-    }
-
-    &::placeholder {
-      color: rgba(#{$placeholder-color});
     }
   }
 
