@@ -107,11 +107,13 @@ Hầu hết UI nên bọc trong `<t-app>` (hoặc prefix bạn chọn) để nh�
 | `useToast()` | Hiển thị toast programmatically |
 | `usePresent()` | Quản lý z-index stack overlay (nội bộ / nâng cao) |
 | `useApp(name?)` | Lấy instance `Toife` đã tạo |
-| `createToife(app, options?)` | Khởi tạo và đăng ký component |
+| `createToife(app, options?)` | Khởi tạo và đăng ký component. Instance có `defineIcon` |
+| `defineIcon(name, component)` hoặc `defineIcon(icons)` | Khai báo một icon hoặc một tập icon |
+| `icon.resolve(name)` | Lấy component đã khai báo |
 
 ### Danh sách tag sau `subscribeAll()` (prefix mặc định `t-`)
 
-`t-app`, `t-action`, `t-avatar`, `t-button`, `t-cable`, `t-card`, `t-card-body`, `t-card-header`, `t-card-footer`, `t-checkbox`, `t-radio`, `t-radio-group`, `t-collapse`, `t-container`, `t-decision-modal`, `t-divider`, `t-dropdown`, `t-field`, `t-flex`, `t-flex-item`, `t-form-group`, `t-gesture-indicator`, `t-grid`, `t-grid-item`, `t-image`, `t-modal`, `t-page`, `t-present`, `t-progress`, `t-refresher`, `t-route-navigator`, `t-route-wrapper`, `t-route-provider`, `t-route-outlet`, `t-segmented-field`, `t-select`, `t-slide-range`, `t-skeleton`, `t-switch`, `t-tag-field`, `t-tab`, `t-tabs`, `t-toast`, `t-toast-content`, `t-toolbar`.
+`t-app`, `t-action`, `t-avatar`, `t-button`, `t-cable`, `t-card`, `t-card-body`, `t-card-header`, `t-card-footer`, `t-checkbox`, `t-radio`, `t-radio-group`, `t-collapse`, `t-container`, `t-decision-modal`, `t-divider`, `t-dropdown`, `t-field`, `t-flex`, `t-flex-item`, `t-form-group`, `t-gesture-indicator`, `t-grid`, `t-grid-item`, `t-icon`, `t-image`, `t-modal`, `t-page`, `t-present`, `t-progress`, `t-refresher`, `t-route-navigator`, `t-route-wrapper`, `t-route-provider`, `t-route-outlet`, `t-segmented-field`, `t-select`, `t-slide-range`, `t-skeleton`, `t-switch`, `t-tag-field`, `t-tab`, `t-tabs`, `t-toast`, `t-toast-content`, `t-toolbar`.
 
 Không dùng prefix `toife-` hay `tf-`. Tag luôn là `t-` + tên component.
 

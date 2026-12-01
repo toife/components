@@ -17,6 +17,7 @@ export * from "./field";
 export * from "./text-field";
 export * from "./form-group";
 export * from "./gesture-indicator";
+export * from "./icon";
 export * from "./image";
 export * from "./layout";
 export * from "./modal";

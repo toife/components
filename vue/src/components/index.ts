@@ -18,6 +18,7 @@ export * from "./toast";
 export * from "./avatar";
 export * from "./badge";
 export * from "./divider";
+export * from "./icon";
 export * from "./image";
 export * from "./action";
 export * from "./decision-modal";

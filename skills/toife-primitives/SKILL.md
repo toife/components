@@ -1,14 +1,14 @@
 ---
 name: toife-primitives
 description: >-
-  Use Toife primitive components: t-button, t-avatar, t-badge, t-image, t-tag, t-callout,
-  t-skeleton, t-progress, t-gesture-indicator. Use when adding CTAs, avatars,
+  Use Toife primitive components: t-button, t-avatar, t-badge, t-icon, t-image, t-tag, t-callout,
+  t-skeleton, t-progress, t-gesture-indicator. Use when adding CTAs, avatars, icons,
   counts, status chips, callouts, placeholders, progress bars, images, or sheet drag handles.
 ---
 
 # Toife primitives
 
-Core types: `@toife/components/core/features/{button,avatar,badge,image,tag,callout,skeleton,progress,gesture-indicator}`.
+Core types: `@toife/components/core/features/{button,avatar,badge,icon,image,tag,callout,skeleton,progress,gesture-indicator}`.
 
 Theme (`role`, `shape`, `size`) falls back to `t-app` except `t-image`.
 
@@ -43,6 +43,31 @@ Lamtoi: primary CTA is often `block size="large"`; header back is `variant="text
 ```
 
 Props: `src`, `size` (string or number), `shape`, `role`, `divider`. Default slot = fallback (initials).
+
+## Icon — `t-icon`
+
+Named SVG. Register once, then render by `name`. Does **not** inherit App `role`.
+
+```ts
+import { defineIcon, icon } from "@toife/vue";
+
+defineIcon({ back: Back, close: Close });
+icon.resolve("back");
+```
+
+```vue
+<t-icon name="back" />
+<t-icon name="close" size="small" role="danger" />
+<t-icon name="back" size="1.4rem" />
+```
+
+| Prop | Default | Notes |
+|------|---------|-------|
+| `name` | | Registered name. Missing names warn once |
+| `size` | `standard` | A theme size name uses `--t-control-mark-size`. A CSS length or number (px) sets `--t-size` |
+| `role` | | Tints only when passed. Does not fall back to App |
+
+`defineIcon(name, component)` registers one. `defineIcon({ name: component })` registers many. A name that already exists is left as-is. `createToife()` exposes the same method. `icon.resolve` / `icon.has` read the registry (menus still store the resolved component).
 
 ## Image — `t-image`
 

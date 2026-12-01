@@ -25,6 +25,7 @@ import {
   GestureIndicator,
   Grid,
   GridItem,
+  Icon,
   Image,
   Modal,
   Page,
@@ -56,7 +57,7 @@ import {
 } from "./components";
 import { type SubscribeOptions } from "./types";
 import { DefineComponent, ref, type App as VueApp } from "vue";
-import { preventDefault } from "@/core";
+import { defineIcon as registerIcon, preventDefault, type IconComponent, type IconMap } from "@/core";
 
 const apps = ref<Record<string, any>>({});
 const defaultAppName = "toife";
@@ -113,6 +114,7 @@ class Toife {
     this.app.component(prefix + "gesture-indicator", GestureIndicator);
     this.app.component(prefix + "grid", Grid);
     this.app.component(prefix + "grid-item", GridItem);
+    this.app.component(prefix + "icon", Icon);
     this.app.component(prefix + "image", Image);
     this.app.component(prefix + "modal", Modal);
     this.app.component(prefix + "page", Page);
@@ -139,6 +141,21 @@ class Toife {
     this.app.component(prefix + "toast-content", ToastContent);
     this.app.component(prefix + "toolbar", Toolbar);
     this.app.component(prefix + "virtual-list", VirtualList);
+  }
+
+  /**
+   * Register one icon, or a set of icons.
+   * A name that is already registered is left as-is.
+   */
+  defineIcon(icons: IconMap): void;
+  defineIcon(name: string, component: IconComponent): void;
+  defineIcon(nameOrIcons: string | IconMap, component?: IconComponent) {
+    if (typeof nameOrIcons === "string") {
+      if (component) registerIcon(nameOrIcons, component);
+      return;
+    }
+
+    registerIcon(nameOrIcons);
   }
 
   /**

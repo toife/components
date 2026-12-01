@@ -31,6 +31,7 @@
 | [gesture-indicator.md](./gesture-indicator.md) | GestureIndicator | `t-gesture-indicator` |
 | [grid.md](./grid.md) | Grid | `t-grid` |
 | [grid-item.md](./grid-item.md) | GridItem | `t-grid-item` |
+| [icon.md](./icon.md) | Icon | `t-icon` |
 | [image.md](./image.md) | Image | `t-image` |
 | [modal.md](./modal.md) | Modal | `t-modal` |
 | [page.md](./page.md) | Page | `t-page` |
