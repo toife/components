@@ -1,14 +1,14 @@
 ---
 name: toife-overlays
 description: >-
-  Build Toife overlays: t-modal, t-present, t-action, t-decision-modal, t-toast,
+  Build Toife overlays: t-modal, t-present, t-contextual, t-action, t-decision-modal, t-toast,
   t-dropdown, t-tooltip, useAction, useDecisionModal, useToast. Use when adding
-  dialogs, sheets, confirms, toasts, menus, or hover tooltips.
+  dialogs, sheets, confirms, toasts, menus, pointer popovers, or hover tooltips.
 ---
 
 # Toife overlays
 
-Core types: `@toife/components/core/features/{present,modal,action,decision-modal,toast,dropdown,tooltip}`.
+Core types: `@toife/components/core/features/{present,modal,contextual,action,decision-modal,toast,dropdown,tooltip}`.
 
 Must be under `t-app` (teleport target + composables). `t-app` already mounts all toast placements, Action, and DecisionModal.
 
@@ -16,7 +16,7 @@ Must be under `t-app` (teleport target + composables). `t-app` already mounts al
 
 | API | How to open/close |
 |-----|-------------------|
-| Modal, Present | `:visible` + `@close` — **not** `v-model` |
+| Modal, Present, Contextual | `:visible` + `@close` — **not** `v-model` |
 | Action, DecisionModal, Toast | Prefer composable `.open()` |
 | Dropdown | `v-model` boolean |
 | Tooltip | hover/focus; no v-model |
@@ -61,7 +61,30 @@ Gesture axis follows `placement` (`center` fades). Side drawer example:
 
 Low-level overlay. Use Modal unless you need custom chrome.
 
-Props: `visible`, `keepalive`, `backdrop`, `placement`, `duration`, `bounce`, `teleport`. Expose: `open()`, `close()`, `render(RenderOptions)`. Emits `close`.
+Props: `visible`, `keepalive`, `backdrop`, `placement`, `point`, `duration`, `bounce`, `teleport`. Expose: `open()`, `close()`, `render(RenderOptions)`. Emits `close`.
+
+`placement` is `top` \| `left` \| `right` \| `center` \| `bottom` \| `point`. `placement="point"` adds class `point`. That class positions from CSS variables `x` / `y`, written from `point` (`{ x, y }`, px).
+
+## Contextual — `t-contextual`
+
+Same control as Modal: `:visible` + `@close`. Default slot is the content. Present uses `placement="point"`. Pass `point` (`{ x, y }`), or pass `event` (the pointer event object) and contextual reads `clientX` / `clientY`. `point` wins when both are set.
+
+```vue
+<t-button @click="openAt">Open</t-button>
+<t-contextual :visible="open" :event="pointer" @close="open = false">
+  <div class="padding-2">…</div>
+</t-contextual>
+```
+
+| Prop | Default | Notes |
+|------|---------|-------|
+| `visible` | `false` | |
+| `point` | — | `{ x, y }` viewport px. Used instead of `event` when set |
+| `event` | — | Pointer event object. `clientX` / `clientY` become `x` / `y` when `point` is omitted |
+| `backdrop` | `transparent` | `display` \| `none` \| `transparent` |
+| `duration` | `200` | ms |
+| `keepalive` | `false` | |
+| `teleport` | app root | CSS selector |
 
 ## Action sheet — `useAction()`
 

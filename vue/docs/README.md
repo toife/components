@@ -20,6 +20,7 @@
 | [checkbox.md](./checkbox.md) | Checkbox | `t-checkbox` |
 | [collapse.md](./collapse.md) | Collapse | `t-collapse` |
 | [container.md](./container.md) | Container | `t-container` |
+| [contextual.md](./contextual.md) | Contextual | `t-contextual` |
 | [decision-modal.md](./decision-modal.md) | DecisionModal | `t-decision-modal` |
 | [divider.md](./divider.md) | Divider | `t-divider` |
 | [datepicker.md](./datepicker.md) | DatePicker | `t-datepicker` |

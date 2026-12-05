@@ -5,14 +5,12 @@ $icon: sass.fn-naming-prefix("icon");
 
 // Property - layer: icon
 $icon-size: sass.fn-naming-dvar("size", sass.fn-naming-var("control-mark-size"));
-$icon-color: sass.fn-naming-var("color");
 
 .#{$icon} {
   display: inline-block;
   flex: none;
   vertical-align: middle;
   fill: currentColor;
-  color: rgba(#{$icon-color});
   width: #{$icon-size};
   height: #{$icon-size};
 }

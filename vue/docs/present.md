@@ -45,7 +45,8 @@ present.value?.render({ presentTranslate: "0px" });
 | `keepalive` | `boolean` | `false` |  |
 | `visible` | `boolean` | `false` |  |
 | `backdrop` | `display`, `none`, `transparent` | `display` |  |
-| `placement` | `PresentPlacement` | `bottom` |  |
+| `placement` | `PresentPlacement` | `bottom` | `point` đặt vị trí từ `point.x` / `point.y` |
+| `point` | `PresentPoint` | — | `{ x, y }` px, dùng với `placement="point"` |
 | `style` | `unknown` | — |  |
 | `class` | `unknown` | — |  |
 | `bounce` | `number`, `string`, `boolean` | — |  |

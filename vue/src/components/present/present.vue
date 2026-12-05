@@ -1,7 +1,17 @@
 <style lang="scss" src="@/core/features/present/present.scss" scoped></style>
 <template src="./present.html"></template>
 <script lang="ts" setup>
-import { unref, computed, inject, nextTick, onMounted, onUnmounted, reactive, ref, watch } from "vue";
+import {
+  unref,
+  computed,
+  inject,
+  nextTick,
+  onMounted,
+  onUnmounted,
+  reactive,
+  ref,
+  watch,
+} from "vue";
 import { usePresent } from "./present.composable";
 import {
   PRESENT_DEFAULT_PROPS,
@@ -34,6 +44,8 @@ const appState = inject<ProviderStateRefs<AppProviderState> | null>(APP_PROVIDER
 // ----------------------------------------------------------------------------
 const isBounced = ref(false);
 const zIndex = ref(0);
+let openTimer = 0;
+let hideTimer = 0;
 const isShow = ref(false);
 const isReadyBackdrop = ref(false);
 const isTeleportReady = ref(false);
@@ -78,6 +90,7 @@ const presentAttrs = computed(() =>
     presentOpacity: styles.presentOpacity,
     className: props.class,
     placement: props.placement,
+    point: props.point,
     style: props.style,
   })
 );
@@ -167,7 +180,7 @@ const close = () => {
     presentTranslate = "100%";
   } else if (props.placement == "top" || props.placement == "left") {
     presentTranslate = "-100%";
-  } else if (props.placement == "center") {
+  } else if (props.placement == "center" || props.placement == "point") {
     presentTranslate = "0px";
     presentOpacity = 0;
   }
@@ -193,10 +206,6 @@ const onKeydown = (e: KeyboardEvent) => {
 // ----------------------------------------------------------------------------
 onMounted(() => {
   document.addEventListener("keydown", onKeydown);
-  if (props.visible) {
-    createIndex();
-    presentIndex.pushStack(presentId);
-  }
 
   syncTeleportReady();
   if (!isTeleportReady.value) {
@@ -205,12 +214,11 @@ onMounted(() => {
       if (!isTeleportReady.value) requestAnimationFrame(syncTeleportReady);
     });
   }
-
-  if (props.visible) open();
-  else close();
 });
 
 onUnmounted(() => {
+  window.clearTimeout(openTimer);
+  window.clearTimeout(hideTimer);
   document.removeEventListener("keydown", onKeydown);
   presentIndex.removeStack(presentId);
 });
@@ -225,23 +233,27 @@ watch(
 watch(
   () => props.visible,
   () => {
+    window.clearTimeout(openTimer);
+    window.clearTimeout(hideTimer);
+
     if (props.visible) {
       createIndex();
       presentIndex.pushStack(presentId);
       isShow.value = true;
 
-      setTimeout(() => {
-        open();
+      openTimer = window.setTimeout(() => {
+        if (props.visible) open();
       }, 100);
     } else {
       presentIndex.removeStack(presentId);
       close();
 
-      setTimeout(() => {
-        isShow.value = false;
+      hideTimer = window.setTimeout(() => {
+        if (!props.visible) isShow.value = false;
       }, props.duration);
     }
-  }
+  },
+  { immediate: true }
 );
 
 // Provide / expose (public API)

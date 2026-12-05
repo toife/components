@@ -1,12 +1,11 @@
 import { cssPrefix, cssProperty } from "../../utils";
-import {
-  PresentAttrOptions,
-  PresentBackdropAttrOptions,
-} from "./present.type";
+import { PresentAttrOptions, PresentBackdropAttrOptions } from "./present.type";
 
 export const getAppClassSelector = () => "." + cssPrefix("app");
 
-export const getPresentBackdropAttrs = (options: PresentBackdropAttrOptions) => ({
+export const getPresentBackdropAttrs = (
+  options: PresentBackdropAttrOptions,
+) => ({
   class: [cssPrefix(["layer", "backdrop"]), cssPrefix("present-backdrop")],
   style: {
     zIndex: options.zIndex,
@@ -23,6 +22,12 @@ export const getPresentAttrs = (options: PresentAttrOptions) => ({
       [cssProperty("transition-duration")]: options.presentTransitionDuration,
       [cssProperty("translate")]: options.presentTranslate,
       [cssProperty("opacity")]: options.presentOpacity,
+      ...(options.placement === "point"
+        ? {
+            [cssProperty("x")]: `${options.point?.x ?? 0}px`,
+            [cssProperty("y")]: `${options.point?.y ?? 0}px`,
+          }
+        : {}),
     },
     options.style,
   ],

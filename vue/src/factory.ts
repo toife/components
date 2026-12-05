@@ -13,6 +13,7 @@ import {
   Checkbox,
   Collapse,
   Container,
+  Contextual,
   DatePicker,
   DecisionModal,
   Divider,
@@ -57,7 +58,12 @@ import {
 } from "./components";
 import { type SubscribeOptions } from "./types";
 import { DefineComponent, ref, type App as VueApp } from "vue";
-import { defineIcon as registerIcon, preventDefault, type IconComponent, type IconMap } from "@/core";
+import {
+  defineIcon as registerIcon,
+  preventDefault,
+  type IconComponent,
+  type IconMap,
+} from "@/core";
 
 const apps = ref<Record<string, any>>({});
 const defaultAppName = "toife";
@@ -102,6 +108,7 @@ class Toife {
     this.app.component(prefix + "radio-group", RadioGroup);
     this.app.component(prefix + "collapse", Collapse);
     this.app.component(prefix + "container", Container);
+    this.app.component(prefix + "contextual", Contextual);
     this.app.component(prefix + "datepicker", DatePicker);
     this.app.component(prefix + "decision-modal", DecisionModal);
     this.app.component(prefix + "divider", Divider);

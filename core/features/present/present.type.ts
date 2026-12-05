@@ -1,4 +1,9 @@
-export type PresentPlacement = "top" | "left" | "right" | "center" | "bottom";
+export type PresentPlacement = "top" | "left" | "right" | "center" | "bottom" | "point";
+
+export type PresentPoint = {
+  x: number;
+  y: number;
+};
 
 // Present props
 export type PresentProps = {
@@ -6,6 +11,8 @@ export type PresentProps = {
   visible?: boolean;
   backdrop?: "display" | "none" | "transparent";
   placement?: PresentPlacement;
+  /** Viewport point for `placement="point"` (`x` / `y`, px). */
+  point?: PresentPoint;
   style?: unknown;
   class?: unknown;
   bounce?: number | string | boolean;
@@ -34,5 +41,18 @@ export type PresentStyles = {
   presentOpacity: number;
 };
 
-export type PresentBackdropAttrOptions = { zIndex: number; backdropTransitionDuration: string; backdropOpacity?: number };
-export type PresentAttrOptions = { zIndex: number; presentTransitionDuration: string; presentTranslate: string; presentOpacity: number; className?: unknown; placement: string; style?: unknown };
+export type PresentBackdropAttrOptions = {
+  zIndex: number;
+  backdropTransitionDuration: string;
+  backdropOpacity?: number;
+};
+export type PresentAttrOptions = {
+  zIndex: number;
+  presentTransitionDuration: string;
+  presentTranslate: string;
+  presentOpacity: number;
+  className?: unknown;
+  placement: string;
+  point?: PresentPoint;
+  style?: unknown;
+};

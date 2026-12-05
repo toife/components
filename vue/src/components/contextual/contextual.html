@@ -1,0 +1,15 @@
+<Present
+  ref="present"
+  :visible="visible"
+  :keepalive="keepalive"
+  :backdrop="backdrop"
+  :duration="duration"
+  :teleport="teleport"
+  :class="class"
+  :style="style"
+  placement="point"
+  :point="position"
+  @close="onClose"
+>
+  <slot />
+</Present>

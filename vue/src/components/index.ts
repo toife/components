@@ -26,6 +26,7 @@ export * from "./field";
 export * from "./text-field";
 export * from "./segmented-field";
 export * from "./container";
+export * from "./contextual";
 export * from "./refresher";
 export * from "./route";
 export * from "./scrollbar";

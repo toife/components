@@ -107,7 +107,7 @@ Page chrome pattern used in Lamtoi:
 | Pattern | Components |
 |---------|------------|
 | `v-model` | Field, TagField, Select, Checkbox, Switch, RadioGroup, Tabs, Collapse, Dropdown, SlideRange, SegmentedField |
-| `:visible` + `@close` | Modal, Present, Action, DecisionModal — **never** `v-model` |
+| `:visible` + `@close` | Modal, Present, Contextual, Action, DecisionModal — **never** `v-model` |
 | Native `@click` | Button (no custom emit) |
 | Composable `.open()` | `useAction`, `useDecisionModal`, `useToast` (preferred over declaring the tag) |
 
@@ -123,6 +123,7 @@ Page chrome pattern used in Lamtoi:
 | `t-flex` / `t-grid` | `t-flex-item` / `t-grid-item` with `:options` |
 | `t-route-wrapper` | `t-route-navigator` |
 | `t-dropdown` | `#trigger` + default panel |
+| `t-contextual` | `:visible` + `@close`, like modal; `point` or `event` supplies `{ x, y }` |
 | `t-scrollbar` | optional `t-virtual-list` for long lists |
 
 ## Source of truth

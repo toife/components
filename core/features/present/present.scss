@@ -14,6 +14,8 @@ $backdrop-backdrop-filter: sass.fn-naming-var("backdrop-filter");
 $present-translate-plus: sass.fn-naming-dvar(("translate"), "100%");
 $present-translate-minus: sass.fn-naming-dvar(("translate"), "-100%");
 $present-opacity: sass.fn-naming-dvar(("opacity"), 1);
+$present-x: sass.fn-naming-dvar(("x"), "0px");
+$present-y: sass.fn-naming-dvar(("y"), "0px");
 
 .#{$backdrop} {
   position: absolute;
@@ -76,6 +78,15 @@ $present-opacity: sass.fn-naming-dvar(("opacity"), 1);
     transform: translate(-50%, -50%);
     top: 50%;
     left: 50%;
+    opacity: #{$present-opacity};
+    transition: opacity #{$transition-duration} ease;
+  }
+
+  &.point {
+    left: #{$present-x};
+    top: #{$present-y};
+    width: max-content;
+    height: max-content;
     opacity: #{$present-opacity};
     transition: opacity #{$transition-duration} ease;
   }
