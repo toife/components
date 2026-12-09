@@ -13,15 +13,14 @@
         </template>
       </TextField>
     </template>
-    <button
+    <div
       v-for="option in options"
       :key="option.value"
-      type="button"
-      :disabled="option.disabled"
+      :class="{disabled: option.disabled}"
       v-bind="selectOptionAttrs"
       @pointerup="pickOption(option)"
     >
       {{ option.label }}
-    </button>
+    </div>
   </Dropdown>
 </Field>

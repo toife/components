@@ -45,6 +45,9 @@ $select-backdrop-filter-disabled: sass.fn-naming-var(
   "disabled"
 );
 
+$size-font-size: sass.fn-naming-var("font-size");
+$size-line-height: sass.fn-naming-var("line-height");
+
 .#{$select} {
   &.disabled {
     cursor: not-allowed;
@@ -124,6 +127,8 @@ $select-backdrop-filter-disabled: sass.fn-naming-var(
     overflow: hidden;
     background-color: transparent;
     cursor: pointer;
+    font-size: #{$size-font-size};
+    line-height: #{$size-line-height};
     color: rgba(#{$select-color});
     background-color: rgba(#{$select-background-color});
     box-shadow: #{$select-box-shadow};

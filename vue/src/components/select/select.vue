@@ -55,6 +55,7 @@ const dropdownAttrs = computed(() => {
     role: role.value,
     direction: direction.value,
     shape: shape.value,
+    size: props.size,
     disabled: props.disabled,
     placement: props.placement,
   };

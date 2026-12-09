@@ -48,8 +48,6 @@ $size-control-block-size: sass.fn-naming-var("control-block-size");
   color: rgba(#{$dropdown-color});
   box-shadow: #{$dropdown-box-shadow};
   backdrop-filter: #{$dropdown-backdrop-filter};
-  font-size: #{$size-font-size};
-  line-height: #{$size-line-height};
   max-height: min(50vh, 16rem);
   overflow-y: auto;
   transition:
