@@ -5,4 +5,5 @@ export * from "./route-provider.type";
 export * from "./route-wrapper.constants";
 export * from "./route-wrapper.type";
 export * from "./route.type";
+export * from "./route.logic";
 export * from "./route-navigator.logic";
